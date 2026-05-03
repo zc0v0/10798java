@@ -26,7 +26,7 @@ public class LevelData {
         Level level = new Level(
             1, 
             "初识", 
-            "学习基础操作：控制电子和空穴到达目标位置，小心短路！", 
+            "学习基础操作：电子(方向键)和空穴(WASD)到达目标位置", 
             10, 
             8, 
             Level.Difficulty.EASY,
@@ -46,10 +46,10 @@ public class LevelData {
             }
         }
         
-        level.setTile(4, 1, Tile.TileType.EMPTY);
         level.setTile(4, 2, Tile.TileType.EMPTY);
+        level.setTile(5, 2, Tile.TileType.EMPTY);
         level.setTile(4, 5, Tile.TileType.EMPTY);
-        level.setTile(4, 6, Tile.TileType.EMPTY);
+        level.setTile(5, 5, Tile.TileType.EMPTY);
         
         return level;
     }
@@ -58,13 +58,13 @@ public class LevelData {
         Level level = new Level(
             2, 
             "短路危机", 
-            "中间没有完整的绝缘体隔离，需要小心规划路线", 
+            "中间没有完整隔离，小心规划路线避免短路", 
             12, 
             9, 
             Level.Difficulty.EASY,
             true
         );
-        level.setMaxMoves(30);
+        level.setMaxMoves(35);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(10, 1)));
@@ -78,17 +78,17 @@ public class LevelData {
         level.setTile(6, 3, Tile.TileType.INSULATOR);
         
         level.setTile(4, 4, Tile.TileType.INSULATOR);
-        level.setTile(5, 4, Tile.TileType.INSULATOR);
-        level.setTile(6, 4, Tile.TileType.INSULATOR);
         level.setTile(7, 4, Tile.TileType.INSULATOR);
         
         level.setTile(5, 5, Tile.TileType.INSULATOR);
         level.setTile(6, 5, Tile.TileType.INSULATOR);
+        level.setTile(5, 6, Tile.TileType.INSULATOR);
+        level.setTile(6, 6, Tile.TileType.INSULATOR);
         
         level.setTile(3, 3, Tile.TileType.INSULATOR);
         level.setTile(8, 3, Tile.TileType.INSULATOR);
-        level.setTile(3, 5, Tile.TileType.INSULATOR);
-        level.setTile(8, 5, Tile.TileType.INSULATOR);
+        level.setTile(3, 6, Tile.TileType.INSULATOR);
+        level.setTile(8, 6, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -97,13 +97,13 @@ public class LevelData {
         Level level = new Level(
             3, 
             "逻辑入门", 
-            "激活与门逻辑：需要两个输入同时有角色", 
+            "与门：两个角色同时站在输入位置，打开通路", 
             12, 
             10, 
             Level.Difficulty.MEDIUM,
             false
         );
-        level.setMaxMoves(40);
+        level.setMaxMoves(45);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(10, 1)));
@@ -111,9 +111,11 @@ public class LevelData {
         level.addTargetPosition(new Position(5, 8));
         level.addTargetPosition(new Position(6, 8));
         
-        LogicGate andGate = new LogicGate(LogicGate.GateType.AND, new Position(5, 5));
-        andGate.addInputPosition(new Position(3, 5));
-        andGate.addInputPosition(new Position(8, 5));
+        LogicGate andGate = new LogicGate(LogicGate.GateType.AND, new Position(5, 4));
+        andGate.addInputPosition(new Position(2, 4));
+        andGate.addInputPosition(new Position(9, 4));
+        andGate.addControlledPosition(new Position(5, 6));
+        andGate.addControlledPosition(new Position(6, 6));
         level.addLogicGate(andGate);
         
         for (int x = 1; x <= 10; x++) {
@@ -122,24 +124,29 @@ public class LevelData {
             }
         }
         
+        level.setTile(5, 5, Tile.TileType.INSULATOR);
+        level.setTile(6, 5, Tile.TileType.INSULATOR);
+        level.setTile(5, 6, Tile.TileType.INSULATOR);
+        level.setTile(6, 6, Tile.TileType.INSULATOR);
+        
         for (int x = 4; x <= 7; x++) {
-            level.setTile(x, 6, Tile.TileType.INSULATOR);
+            if (x != 5 && x != 6) {
+                level.setTile(x, 6, Tile.TileType.INSULATOR);
+            }
         }
         
-        level.setTile(2, 3, Tile.TileType.INSULATOR);
-        level.setTile(9, 3, Tile.TileType.INSULATOR);
-        level.setTile(2, 4, Tile.TileType.INSULATOR);
-        level.setTile(9, 4, Tile.TileType.INSULATOR);
+        for (int x = 4; x <= 7; x++) {
+            level.setTile(x, 5, Tile.TileType.INSULATOR);
+        }
         
-        level.setTile(5, 3, Tile.TileType.INSULATOR);
-        level.setTile(6, 3, Tile.TileType.INSULATOR);
-        level.setTile(5, 4, Tile.TileType.INSULATOR);
-        level.setTile(6, 4, Tile.TileType.INSULATOR);
-        
+        level.setTile(0, 4, Tile.TileType.INSULATOR);
+        level.setTile(11, 4, Tile.TileType.INSULATOR);
         level.setTile(0, 5, Tile.TileType.INSULATOR);
         level.setTile(11, 5, Tile.TileType.INSULATOR);
         level.setTile(0, 6, Tile.TileType.INSULATOR);
         level.setTile(11, 6, Tile.TileType.INSULATOR);
+        level.setTile(0, 7, Tile.TileType.INSULATOR);
+        level.setTile(11, 7, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -148,7 +155,7 @@ public class LevelData {
         Level level = new Level(
             4, 
             "迷宫穿越", 
-            "复杂地形中的精准走位，注意绝缘块的位置", 
+            "复杂地形中的精准走位", 
             14, 
             11, 
             Level.Difficulty.MEDIUM,
@@ -162,28 +169,42 @@ public class LevelData {
         level.addTargetPosition(new Position(1, 9));
         level.addTargetPosition(new Position(12, 9));
         
+        LogicGate orGate = new LogicGate(LogicGate.GateType.OR, new Position(6, 5));
+        orGate.addInputPosition(new Position(3, 5));
+        orGate.addInputPosition(new Position(10, 5));
+        orGate.addControlledPosition(new Position(6, 7));
+        orGate.addControlledPosition(new Position(7, 7));
+        level.addLogicGate(orGate);
+        
         for (int x = 2; x <= 11; x += 4) {
-            for (int y = 2; y <= 8; y += 2) {
+            for (int y = 2; y <= 8; y += 3) {
                 level.setTile(x, y, Tile.TileType.INSULATOR);
                 level.setTile(x + 1, y, Tile.TileType.INSULATOR);
             }
         }
         
         for (int x = 6; x <= 7; x++) {
-            for (int y = 3; y <= 7; y += 2) {
+            for (int y = 3; y <= 6; y += 3) {
                 level.setTile(x, y, Tile.TileType.INSULATOR);
             }
         }
         
-        LogicGate orGate = new LogicGate(LogicGate.GateType.OR, new Position(6, 5));
-        orGate.addInputPosition(new Position(4, 5));
-        orGate.addInputPosition(new Position(9, 5));
-        level.addLogicGate(orGate);
+        for (int x = 1; x <= 12; x++) {
+            if (x != 6 && x != 7) {
+                level.setTile(x, 8, Tile.TileType.INSULATOR);
+            }
+        }
+        
+        for (int x = 5; x <= 8; x++) {
+            level.setTile(x, 7, Tile.TileType.INSULATOR);
+        }
         
         level.setTile(6, 4, Tile.TileType.INSULATOR);
         level.setTile(7, 4, Tile.TileType.INSULATOR);
         level.setTile(6, 6, Tile.TileType.INSULATOR);
         level.setTile(7, 6, Tile.TileType.INSULATOR);
+        level.setTile(6, 7, Tile.TileType.INSULATOR);
+        level.setTile(7, 7, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -198,7 +219,7 @@ public class LevelData {
             Level.Difficulty.MEDIUM,
             false
         );
-        level.setMaxMoves(60);
+        level.setMaxMoves(70);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(12, 1)));
@@ -206,41 +227,49 @@ public class LevelData {
         level.addTargetPosition(new Position(6, 10));
         level.addTargetPosition(new Position(7, 10));
         
-        LogicGate andGate1 = new LogicGate(LogicGate.GateType.AND, new Position(3, 5));
-        andGate1.addInputPosition(new Position(2, 5));
-        andGate1.addInputPosition(new Position(5, 5));
+        LogicGate andGate1 = new LogicGate(LogicGate.GateType.AND, new Position(3, 4));
+        andGate1.addInputPosition(new Position(1, 4));
+        andGate1.addInputPosition(new Position(5, 4));
+        andGate1.addControlledPosition(new Position(6, 7));
         level.addLogicGate(andGate1);
         
-        LogicGate andGate2 = new LogicGate(LogicGate.GateType.AND, new Position(10, 5));
-        andGate2.addInputPosition(new Position(8, 5));
-        andGate2.addInputPosition(new Position(11, 5));
+        LogicGate andGate2 = new LogicGate(LogicGate.GateType.AND, new Position(10, 4));
+        andGate2.addInputPosition(new Position(8, 4));
+        andGate2.addInputPosition(new Position(12, 4));
+        andGate2.addControlledPosition(new Position(7, 7));
         level.addLogicGate(andGate2);
         
         for (int x = 1; x <= 12; x++) {
+            if (x != 6 && x != 7) {
+                level.setTile(x, 9, Tile.TileType.INSULATOR);
+            }
+        }
+        
+        for (int x = 5; x <= 8; x++) {
             if (x != 6 && x != 7) {
                 level.setTile(x, 8, Tile.TileType.INSULATOR);
             }
         }
         
         for (int x = 5; x <= 8; x++) {
+            level.setTile(x, 6, Tile.TileType.INSULATOR);
+        }
+        
+        for (int x = 6; x <= 7; x++) {
             level.setTile(x, 7, Tile.TileType.INSULATOR);
         }
         
-        for (int x = 5; x <= 8; x++) {
-            for (int y = 3; y <= 6; y += 3) {
-                level.setTile(x, y, Tile.TileType.INSULATOR);
-            }
-        }
+        level.setTile(5, 3, Tile.TileType.INSULATOR);
+        level.setTile(8, 3, Tile.TileType.INSULATOR);
+        level.setTile(5, 5, Tile.TileType.INSULATOR);
+        level.setTile(8, 5, Tile.TileType.INSULATOR);
         
+        level.setTile(0, 3, Tile.TileType.INSULATOR);
+        level.setTile(13, 3, Tile.TileType.INSULATOR);
         level.setTile(0, 4, Tile.TileType.INSULATOR);
         level.setTile(13, 4, Tile.TileType.INSULATOR);
-        level.setTile(0, 6, Tile.TileType.INSULATOR);
-        level.setTile(13, 6, Tile.TileType.INSULATOR);
-        level.setTile(0, 8, Tile.TileType.INSULATOR);
-        level.setTile(13, 8, Tile.TileType.INSULATOR);
-        
-        level.setTile(6, 9, Tile.TileType.INSULATOR);
-        level.setTile(7, 9, Tile.TileType.INSULATOR);
+        level.setTile(0, 5, Tile.TileType.INSULATOR);
+        level.setTile(13, 5, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -249,13 +278,13 @@ public class LevelData {
         Level level = new Level(
             6, 
             "异或谜题", 
-            "异或门：需要奇数个输入激活", 
+            "异或门：只需一个角色站在输入位置", 
             15, 
             12, 
             Level.Difficulty.HARD,
             true
         );
-        level.setMaxMoves(65);
+        level.setMaxMoves(75);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(13, 1)));
@@ -264,19 +293,21 @@ public class LevelData {
         level.addTargetPosition(new Position(8, 10));
         
         LogicGate xorGate = new LogicGate(LogicGate.GateType.XOR, new Position(7, 5));
-        xorGate.addInputPosition(new Position(4, 5));
+        xorGate.addInputPosition(new Position(3, 5));
         xorGate.addInputPosition(new Position(11, 5));
+        xorGate.addControlledPosition(new Position(7, 8));
+        xorGate.addControlledPosition(new Position(8, 8));
         level.addLogicGate(xorGate);
         
         for (int x = 2; x <= 12; x += 5) {
-            for (int y = 2; y <= 9; y += 3) {
+            for (int y = 2; y <= 9; y += 4) {
                 level.setTile(x, y, Tile.TileType.INSULATOR);
                 level.setTile(x + 1, y, Tile.TileType.INSULATOR);
             }
         }
         
         for (int x = 6; x <= 9; x++) {
-            for (int y = 3; y <= 8; y += 2) {
+            for (int y = 3; y <= 7; y += 2) {
                 if (y != 5) {
                     level.setTile(x, y, Tile.TileType.INSULATOR);
                 }
@@ -289,14 +320,23 @@ public class LevelData {
             }
         }
         
+        for (int x = 6; x <= 9; x++) {
+            level.setTile(x, 7, Tile.TileType.INSULATOR);
+        }
+        
         for (int x = 5; x <= 10; x++) {
             level.setTile(x, 8, Tile.TileType.INSULATOR);
         }
         
         level.setTile(0, 5, Tile.TileType.INSULATOR);
         level.setTile(14, 5, Tile.TileType.INSULATOR);
+        level.setTile(0, 6, Tile.TileType.INSULATOR);
+        level.setTile(14, 6, Tile.TileType.INSULATOR);
         level.setTile(0, 7, Tile.TileType.INSULATOR);
         level.setTile(14, 7, Tile.TileType.INSULATOR);
+        
+        level.setTile(7, 8, Tile.TileType.INSULATOR);
+        level.setTile(8, 8, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -311,7 +351,7 @@ public class LevelData {
             Level.Difficulty.HARD,
             false
         );
-        level.setMaxMoves(75);
+        level.setMaxMoves(90);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(14, 1)));
@@ -322,30 +362,34 @@ public class LevelData {
         LogicGate andGate1 = new LogicGate(LogicGate.GateType.AND, new Position(4, 4));
         andGate1.addInputPosition(new Position(2, 4));
         andGate1.addInputPosition(new Position(6, 4));
+        andGate1.addControlledPosition(new Position(4, 6));
         level.addLogicGate(andGate1);
         
         LogicGate orGate = new LogicGate(LogicGate.GateType.OR, new Position(11, 4));
         orGate.addInputPosition(new Position(9, 4));
         orGate.addInputPosition(new Position(13, 4));
+        orGate.addControlledPosition(new Position(11, 6));
         level.addLogicGate(orGate);
         
-        LogicGate xorGate = new LogicGate(LogicGate.GateType.XOR, new Position(7, 7));
-        xorGate.addInputPosition(new Position(4, 7));
-        xorGate.addInputPosition(new Position(11, 7));
-        level.addLogicGate(xorGate);
+        LogicGate andGate2 = new LogicGate(LogicGate.GateType.AND, new Position(7, 8));
+        andGate2.addInputPosition(new Position(4, 8));
+        andGate2.addInputPosition(new Position(11, 8));
+        andGate2.addControlledPosition(new Position(7, 10));
+        andGate2.addControlledPosition(new Position(8, 10));
+        level.addLogicGate(andGate2);
         
-        for (int x = 3; x <= 12; x += 3) {
-            for (int y = 2; y <= 10; y += 4) {
-                level.setTile(x, y, Tile.TileType.INSULATOR);
-                level.setTile(x + 1, y, Tile.TileType.INSULATOR);
+        for (int x = 3; x <= 12; x += 4) {
+            for (int y = 2; y <= 10; y += 3) {
+                if (y != 4 && y != 8) {
+                    level.setTile(x, y, Tile.TileType.INSULATOR);
+                    level.setTile(x + 1, y, Tile.TileType.INSULATOR);
+                }
             }
         }
         
         for (int x = 6; x <= 9; x++) {
-            for (int y = 3; y <= 9; y += 3) {
-                if (y != 4 && y != 7) {
-                    level.setTile(x, y, Tile.TileType.INSULATOR);
-                }
+            for (int y = 3; y <= 7; y += 2) {
+                level.setTile(x, y, Tile.TileType.INSULATOR);
             }
         }
         
@@ -356,20 +400,29 @@ public class LevelData {
         }
         
         for (int x = 5; x <= 10; x++) {
-            level.setTile(x, 9, Tile.TileType.INSULATOR);
+            if (x != 7 && x != 8) {
+                level.setTile(x, 9, Tile.TileType.INSULATOR);
+            }
         }
         
-        level.setTile(7, 5, Tile.TileType.INSULATOR);
-        level.setTile(8, 5, Tile.TileType.INSULATOR);
-        level.setTile(7, 6, Tile.TileType.INSULATOR);
-        level.setTile(8, 6, Tile.TileType.INSULATOR);
-        level.setTile(7, 8, Tile.TileType.INSULATOR);
-        level.setTile(8, 8, Tile.TileType.INSULATOR);
+        for (int x = 3; x <= 5; x++) {
+            level.setTile(x, 5, Tile.TileType.INSULATOR);
+        }
+        for (int x = 10; x <= 12; x++) {
+            level.setTile(x, 5, Tile.TileType.INSULATOR);
+        }
         
-        level.setTile(0, 4, Tile.TileType.INSULATOR);
-        level.setTile(15, 4, Tile.TileType.INSULATOR);
-        level.setTile(0, 7, Tile.TileType.INSULATOR);
-        level.setTile(15, 7, Tile.TileType.INSULATOR);
+        for (int x = 6; x <= 9; x++) {
+            level.setTile(x, 6, Tile.TileType.INSULATOR);
+        }
+        for (int x = 6; x <= 9; x++) {
+            level.setTile(x, 7, Tile.TileType.INSULATOR);
+        }
+        
+        level.setTile(4, 6, Tile.TileType.INSULATOR);
+        level.setTile(11, 6, Tile.TileType.INSULATOR);
+        level.setTile(7, 10, Tile.TileType.INSULATOR);
+        level.setTile(8, 10, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -384,13 +437,20 @@ public class LevelData {
             Level.Difficulty.HARD,
             true
         );
-        level.setMaxMoves(90);
+        level.setMaxMoves(100);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(14, 1)));
         
         level.addTargetPosition(new Position(7, 12));
         level.addTargetPosition(new Position(8, 12));
+        
+        LogicGate andGate = new LogicGate(LogicGate.GateType.AND, new Position(7, 6));
+        andGate.addInputPosition(new Position(2, 6));
+        andGate.addInputPosition(new Position(13, 6));
+        andGate.addControlledPosition(new Position(7, 10));
+        andGate.addControlledPosition(new Position(8, 10));
+        level.addLogicGate(andGate);
         
         for (int x = 2; x <= 13; x += 3) {
             for (int y = 2; y <= 11; y += 2) {
@@ -401,29 +461,29 @@ public class LevelData {
             }
         }
         
-        for (int x = 2; x <= 13; x += 3) {
-            if (x % 6 == 2) {
-                level.setTile(x, 3, Tile.TileType.INSULATOR);
-                level.setTile(x + 1, 3, Tile.TileType.INSULATOR);
-                level.setTile(x, 7, Tile.TileType.INSULATOR);
-                level.setTile(x + 1, 7, Tile.TileType.INSULATOR);
-            } else {
-                level.setTile(x, 5, Tile.TileType.INSULATOR);
-                level.setTile(x + 1, 5, Tile.TileType.INSULATOR);
-                level.setTile(x, 9, Tile.TileType.INSULATOR);
-                level.setTile(x + 1, 9, Tile.TileType.INSULATOR);
-            }
+        for (int x = 2; x <= 13; x += 6) {
+            level.setTile(x, 3, Tile.TileType.INSULATOR);
+            level.setTile(x + 1, 3, Tile.TileType.INSULATOR);
+            level.setTile(x, 7, Tile.TileType.INSULATOR);
+            level.setTile(x + 1, 7, Tile.TileType.INSULATOR);
         }
         
-        LogicGate andGate = new LogicGate(LogicGate.GateType.AND, new Position(7, 6));
-        andGate.addInputPosition(new Position(3, 6));
-        andGate.addInputPosition(new Position(12, 6));
-        level.addLogicGate(andGate);
+        for (int x = 5; x <= 10; x++) {
+            for (int y = 3; y <= 9; y += 3) {
+                if (y != 6) {
+                    level.setTile(x, y, Tile.TileType.INSULATOR);
+                }
+            }
+        }
         
         for (int x = 1; x <= 14; x++) {
             if (x != 7 && x != 8) {
                 level.setTile(x, 11, Tile.TileType.INSULATOR);
             }
+        }
+        
+        for (int x = 6; x <= 9; x++) {
+            level.setTile(x, 9, Tile.TileType.INSULATOR);
         }
         
         for (int x = 5; x <= 10; x++) {
@@ -434,6 +494,8 @@ public class LevelData {
         level.setTile(8, 5, Tile.TileType.INSULATOR);
         level.setTile(7, 7, Tile.TileType.INSULATOR);
         level.setTile(8, 7, Tile.TileType.INSULATOR);
+        level.setTile(7, 10, Tile.TileType.INSULATOR);
+        level.setTile(8, 10, Tile.TileType.INSULATOR);
         
         return level;
     }
@@ -448,7 +510,7 @@ public class LevelData {
             Level.Difficulty.HARD,
             false
         );
-        level.setMaxMoves(120);
+        level.setMaxMoves(130);
         
         level.addPlayer(new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(1, 1)));
         level.addPlayer(new Player(Player.PlayerType.P_TYPE_HOLE, new Position(16, 1)));
@@ -459,26 +521,32 @@ public class LevelData {
         LogicGate andGate1 = new LogicGate(LogicGate.GateType.AND, new Position(4, 4));
         andGate1.addInputPosition(new Position(2, 4));
         andGate1.addInputPosition(new Position(6, 4));
+        andGate1.addControlledPosition(new Position(4, 6));
         level.addLogicGate(andGate1);
         
         LogicGate andGate2 = new LogicGate(LogicGate.GateType.AND, new Position(13, 4));
         andGate2.addInputPosition(new Position(11, 4));
         andGate2.addInputPosition(new Position(15, 4));
+        andGate2.addControlledPosition(new Position(13, 6));
         level.addLogicGate(andGate2);
         
         LogicGate xorGate = new LogicGate(LogicGate.GateType.XOR, new Position(8, 7));
         xorGate.addInputPosition(new Position(4, 7));
         xorGate.addInputPosition(new Position(13, 7));
+        xorGate.addControlledPosition(new Position(8, 9));
+        xorGate.addControlledPosition(new Position(9, 9));
         level.addLogicGate(xorGate);
         
         LogicGate orGate = new LogicGate(LogicGate.GateType.OR, new Position(8, 10));
         orGate.addInputPosition(new Position(6, 10));
         orGate.addInputPosition(new Position(11, 10));
+        orGate.addControlledPosition(new Position(8, 12));
+        orGate.addControlledPosition(new Position(9, 12));
         level.addLogicGate(orGate);
         
         for (int x = 2; x <= 15; x += 4) {
-            for (int y = 2; y <= 12; y += 2) {
-                if ((x / 4 + y / 2) % 3 != 0) {
+            for (int y = 2; y <= 12; y += 3) {
+                if ((x / 4 + y / 3) % 3 != 0) {
                     level.setTile(x, y, Tile.TileType.INSULATOR);
                     level.setTile(x + 1, y, Tile.TileType.INSULATOR);
                 }
@@ -486,7 +554,7 @@ public class LevelData {
         }
         
         for (int x = 7; x <= 10; x++) {
-            for (int y = 3; y <= 11; y += 2) {
+            for (int y = 3; y <= 9; y += 3) {
                 if (y != 7 && y != 10) {
                     level.setTile(x, y, Tile.TileType.INSULATOR);
                 }
@@ -500,27 +568,49 @@ public class LevelData {
         }
         
         for (int x = 6; x <= 11; x++) {
-            level.setTile(x, 11, Tile.TileType.INSULATOR);
+            if (x != 8 && x != 9) {
+                level.setTile(x, 11, Tile.TileType.INSULATOR);
+            }
         }
         
+        for (int x = 3; x <= 5; x++) {
+            level.setTile(x, 5, Tile.TileType.INSULATOR);
+        }
+        for (int x = 12; x <= 14; x++) {
+            level.setTile(x, 5, Tile.TileType.INSULATOR);
+        }
+        
+        for (int x = 6; x <= 11; x++) {
+            level.setTile(x, 5, Tile.TileType.INSULATOR);
+        }
+        for (int x = 6; x <= 11; x++) {
+            level.setTile(x, 6, Tile.TileType.INSULATOR);
+        }
+        
+        for (int x = 7; x <= 10; x++) {
+            level.setTile(x, 8, Tile.TileType.INSULATOR);
+        }
+        for (int x = 7; x <= 10; x++) {
+            if (x != 8 && x != 9) {
+                level.setTile(x, 9, Tile.TileType.INSULATOR);
+            }
+        }
+        for (int x = 7; x <= 10; x++) {
+            if (x != 8 && x != 9) {
+                level.setTile(x, 10, Tile.TileType.INSULATOR);
+            }
+        }
+        
+        level.setTile(4, 6, Tile.TileType.INSULATOR);
+        level.setTile(13, 6, Tile.TileType.INSULATOR);
         level.setTile(8, 5, Tile.TileType.INSULATOR);
         level.setTile(9, 5, Tile.TileType.INSULATOR);
         level.setTile(8, 6, Tile.TileType.INSULATOR);
         level.setTile(9, 6, Tile.TileType.INSULATOR);
-        level.setTile(8, 8, Tile.TileType.INSULATOR);
-        level.setTile(9, 8, Tile.TileType.INSULATOR);
         level.setTile(8, 9, Tile.TileType.INSULATOR);
         level.setTile(9, 9, Tile.TileType.INSULATOR);
-        
-        level.setTile(0, 4, Tile.TileType.INSULATOR);
-        level.setTile(17, 4, Tile.TileType.INSULATOR);
-        level.setTile(0, 7, Tile.TileType.INSULATOR);
-        level.setTile(17, 7, Tile.TileType.INSULATOR);
-        level.setTile(0, 10, Tile.TileType.INSULATOR);
-        level.setTile(17, 10, Tile.TileType.INSULATOR);
-        
-        level.setTile(3, 7, Tile.TileType.INSULATOR);
-        level.setTile(14, 7, Tile.TileType.INSULATOR);
+        level.setTile(8, 12, Tile.TileType.INSULATOR);
+        level.setTile(9, 12, Tile.TileType.INSULATOR);
         
         return level;
     }

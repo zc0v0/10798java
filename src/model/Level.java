@@ -1,7 +1,9 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class Level {
@@ -11,9 +13,11 @@ public class Level {
     private int width;
     private int height;
     private Tile[][] grid;
+    private Tile[][] originalGrid;
     private List<Player> players;
     private List<LogicGate> logicGates;
     private List<Position> targetPositions;
+    private Map<Position, Tile.TileType> originalControlledTiles;
     private Difficulty difficulty;
     private int maxMoves;
     
@@ -40,9 +44,11 @@ public class Level {
         this.difficulty = difficulty;
         this.useRandomSpawn = useRandomSpawn;
         this.grid = new Tile[height][width];
+        this.originalGrid = new Tile[height][width];
         this.players = new ArrayList<>();
         this.logicGates = new ArrayList<>();
         this.targetPositions = new ArrayList<>();
+        this.originalControlledTiles = new HashMap<>();
         this.maxMoves = -1;
         
         initializeGrid();
@@ -52,7 +58,26 @@ public class Level {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 grid[y][x] = new Tile(Tile.TileType.EMPTY);
+                originalGrid[y][x] = new Tile(Tile.TileType.EMPTY);
             }
+        }
+    }
+    
+    public void saveOriginalControlledTiles() {
+        originalControlledTiles.clear();
+        for (LogicGate gate : logicGates) {
+            for (Position pos : gate.getControlledPositions()) {
+                Tile tile = getTile(pos);
+                if (tile != null) {
+                    originalControlledTiles.put(new Position(pos.getX(), pos.getY()), tile.getType());
+                }
+            }
+        }
+    }
+    
+    public void restoreControlledTiles() {
+        for (Map.Entry<Position, Tile.TileType> entry : originalControlledTiles.entrySet()) {
+            setTile(entry.getKey(), entry.getValue());
         }
     }
     

@@ -11,15 +11,17 @@ public class LogicGate {
     private GateType type;
     private Position position;
     private List<Position> inputPositions;
-    private List<Position> outputPositions;
+    private List<Position> controlledPositions;
     private boolean active;
+    private boolean previouslyActive;
     
     public LogicGate(GateType type, Position position) {
         this.type = type;
         this.position = position;
         this.inputPositions = new ArrayList<>();
-        this.outputPositions = new ArrayList<>();
+        this.controlledPositions = new ArrayList<>();
         this.active = false;
+        this.previouslyActive = false;
     }
     
     public GateType getType() {
@@ -38,20 +40,37 @@ public class LogicGate {
         this.inputPositions.add(pos);
     }
     
+    public List<Position> getControlledPositions() {
+        return controlledPositions;
+    }
+    
+    public void addControlledPosition(Position pos) {
+        this.controlledPositions.add(pos);
+    }
+    
     public List<Position> getOutputPositions() {
-        return outputPositions;
+        return controlledPositions;
     }
     
     public void addOutputPosition(Position pos) {
-        this.outputPositions.add(pos);
+        this.controlledPositions.add(pos);
     }
     
     public boolean isActive() {
         return active;
     }
     
+    public boolean isPreviouslyActive() {
+        return previouslyActive;
+    }
+    
     public void setActive(boolean active) {
+        this.previouslyActive = this.active;
         this.active = active;
+    }
+    
+    public boolean hasStateChanged() {
+        return this.active != this.previouslyActive;
     }
     
     public boolean evaluate(boolean... inputs) {

@@ -15,6 +15,9 @@ public class GameModel {
         this.gameOver = false;
         this.gameWon = false;
         this.gameMessage = "";
+        
+        currentLevel.saveOriginalControlledTiles();
+        updateGatesControlledTiles();
     }
     
     public Level getCurrentLevel() {
@@ -122,6 +125,24 @@ public class GameModel {
             boolean result = gate.evaluate(inputs);
             gate.setActive(result);
         }
+        
+        updateGatesControlledTiles();
+    }
+    
+    private void updateGatesControlledTiles() {
+        for (LogicGate gate : currentLevel.getLogicGates()) {
+            if (gate.hasStateChanged()) {
+                if (gate.isActive()) {
+                    for (Position pos : gate.getControlledPositions()) {
+                        currentLevel.setTile(pos, Tile.TileType.EMPTY);
+                    }
+                } else {
+                    for (Position pos : gate.getControlledPositions()) {
+                        currentLevel.restoreControlledTiles();
+                    }
+                }
+            }
+        }
     }
     
     private boolean isPlayerOnPosition(Position pos) {
@@ -169,10 +190,11 @@ public class GameModel {
             player.setActive(true);
         }
         
-        currentLevel.resetPlayersToInitialPositions();
-        
         for (LogicGate gate : currentLevel.getLogicGates()) {
             gate.setActive(false);
         }
+        
+        currentLevel.restoreControlledTiles();
+        currentLevel.resetPlayersToInitialPositions();
     }
 }

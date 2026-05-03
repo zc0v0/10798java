@@ -223,11 +223,11 @@ public class LevelSelector extends JDialog {
             original.getDescription(),
             original.getWidth(),
             original.getHeight(),
-            original.getDifficulty()
+            original.getDifficulty(),
+            original.isUseRandomSpawn()
         );
         copy.setMaxMoves(original.getMaxMoves());
         
-        // 复制地形
         for (int y = 0; y < original.getHeight(); y++) {
             for (int x = 0; x < original.getWidth(); x++) {
                 Tile originalTile = original.getTile(x, y);
@@ -235,19 +235,10 @@ public class LevelSelector extends JDialog {
             }
         }
         
-        // 复制玩家
-        for (Player player : original.getPlayers()) {
-            Player newPlayer = new Player(player.getType(), 
-                new Position(player.getPosition().getX(), player.getPosition().getY()));
-            copy.addPlayer(newPlayer);
-        }
-        
-        // 复制目标位置
         for (Position target : original.getTargetPositions()) {
             copy.addTargetPosition(new Position(target.getX(), target.getY()));
         }
         
-        // 复制逻辑门
         for (LogicGate gate : original.getLogicGates()) {
             LogicGate newGate = new LogicGate(gate.getType(), 
                 new Position(gate.getPosition().getX(), gate.getPosition().getY()));
@@ -260,6 +251,20 @@ public class LevelSelector extends JDialog {
             }
             
             copy.addLogicGate(newGate);
+        }
+        
+        if (original.isUseRandomSpawn()) {
+            Player electron = new Player(Player.PlayerType.N_TYPE_ELECTRON, new Position(0, 0));
+            Player hole = new Player(Player.PlayerType.P_TYPE_HOLE, new Position(0, 0));
+            copy.addPlayer(electron);
+            copy.addPlayer(hole);
+            copy.randomizePlayerPositions();
+        } else {
+            for (Player player : original.getPlayers()) {
+                Player newPlayer = new Player(player.getType(), 
+                    new Position(player.getPosition().getX(), player.getPosition().getY()));
+                copy.addPlayer(newPlayer);
+            }
         }
         
         return copy;

@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Level {
     private int id;
@@ -16,17 +17,28 @@ public class Level {
     private Difficulty difficulty;
     private int maxMoves;
     
+    private Position initialElectronPos;
+    private Position initialHolePos;
+    private boolean useRandomSpawn;
+    
+    private Random random = new Random();
+    
     public enum Difficulty {
         EASY, MEDIUM, HARD
     }
     
     public Level(int id, String name, String description, int width, int height, Difficulty difficulty) {
+        this(id, name, description, width, height, difficulty, false);
+    }
+    
+    public Level(int id, String name, String description, int width, int height, Difficulty difficulty, boolean useRandomSpawn) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.width = width;
         this.height = height;
         this.difficulty = difficulty;
+        this.useRandomSpawn = useRandomSpawn;
         this.grid = new Tile[height][width];
         this.players = new ArrayList<>();
         this.logicGates = new ArrayList<>();
@@ -100,6 +112,120 @@ public class Level {
     
     public void addPlayer(Player player) {
         this.players.add(player);
+        
+        if (player.getType() == Player.PlayerType.N_TYPE_ELECTRON) {
+            initialElectronPos = new Position(player.getPosition().getX(), player.getPosition().getY());
+        } else if (player.getType() == Player.PlayerType.P_TYPE_HOLE) {
+            initialHolePos = new Position(player.getPosition().getX(), player.getPosition().getY());
+        }
+    }
+    
+    public boolean isUseRandomSpawn() {
+        return useRandomSpawn;
+    }
+    
+    public void setUseRandomSpawn(boolean useRandomSpawn) {
+        this.useRandomSpawn = useRandomSpawn;
+    }
+    
+    public Position getInitialElectronPos() {
+        return initialElectronPos;
+    }
+    
+    public Position getInitialHolePos() {
+        return initialHolePos;
+    }
+    
+    public void resetPlayersToInitialPositions() {
+        Player electron = getPlayer(Player.PlayerType.N_TYPE_ELECTRON);
+        Player hole = getPlayer(Player.PlayerType.P_TYPE_HOLE);
+        
+        if (useRandomSpawn) {
+            randomizePlayerPositions();
+        } else {
+            if (electron != null && initialElectronPos != null) {
+                electron.setPosition(new Position(initialElectronPos.getX(), initialElectronPos.getY()));
+            }
+            if (hole != null && initialHolePos != null) {
+                hole.setPosition(new Position(initialHolePos.getX(), initialHolePos.getY()));
+            }
+        }
+    }
+    
+    public void randomizePlayerPositions() {
+        Player electron = getPlayer(Player.PlayerType.N_TYPE_ELECTRON);
+        Player hole = getPlayer(Player.PlayerType.P_TYPE_HOLE);
+        
+        if (electron == null || hole == null) {
+            return;
+        }
+        
+        List<Position> validPositions = getValidSpawnPositions();
+        
+        if (validPositions.size() < 2) {
+            return;
+        }
+        
+        int maxAttempts = 100;
+        for (int attempt = 0; attempt < maxAttempts; attempt++) {
+            Position ePos = validPositions.get(random.nextInt(validPositions.size()));
+            Position hPos = validPositions.get(random.nextInt(validPositions.size()));
+            
+            if (!ePos.equals(hPos) && !arePositionsAdjacentOnConductor(ePos, hPos)) {
+                electron.setPosition(new Position(ePos.getX(), ePos.getY()));
+                hole.setPosition(new Position(hPos.getX(), hPos.getY()));
+                return;
+            }
+        }
+    }
+    
+    private List<Position> getValidSpawnPositions() {
+        List<Position> positions = new ArrayList<>();
+        
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                Position pos = new Position(x, y);
+                Tile tile = getTile(pos);
+                
+                if (tile == null) continue;
+                
+                boolean isTarget = targetPositions.contains(pos);
+                boolean isLogicGate = false;
+                for (LogicGate gate : logicGates) {
+                    if (gate.getPosition().equals(pos) || 
+                        gate.getInputPositions().contains(pos) || 
+                        gate.getOutputPositions().contains(pos)) {
+                        isLogicGate = true;
+                        break;
+                    }
+                }
+                
+                if (!isTarget && !isLogicGate && tile.isPassable()) {
+                    positions.add(pos);
+                }
+            }
+        }
+        
+        return positions;
+    }
+    
+    private boolean arePositionsAdjacentOnConductor(Position pos1, Position pos2) {
+        if (!pos1.isAdjacent(pos2)) {
+            return false;
+        }
+        
+        Tile tile1 = getTile(pos1);
+        Tile tile2 = getTile(pos2);
+        
+        if (tile1 == null || tile2 == null) {
+            return false;
+        }
+        
+        boolean bothConductive = tile1.isConductive() && tile2.isConductive();
+        boolean oneOnInsulator = tile1.getType() == Tile.TileType.INSULATOR || 
+                                 tile2.getType() == Tile.TileType.INSULATOR;
+        
+        return bothConductive && !oneOnInsulator;
     }
     
     public List<LogicGate> getLogicGates() {

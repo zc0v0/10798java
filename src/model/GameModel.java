@@ -168,5 +168,11 @@ public class GameModel {
         for (Player player : currentLevel.getPlayers()) {
             player.setActive(true);
         }
+        
+        currentLevel.resetPlayersToInitialPositions();
+        
+        for (LogicGate gate : currentLevel.getLogicGates()) {
+            gate.setActive(false);
+        }
     }
 }
